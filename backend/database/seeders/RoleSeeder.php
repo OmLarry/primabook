@@ -11,10 +11,30 @@ class RoleSeeder extends Seeder
     public function run(): void
     {
         $rows = [
-            ['id'=>Str::uuid(),'name'=>'Admin','is_signup_visible'=>false],
-            ['id'=>Str::uuid(),'name'=>'Resepsionis','is_signup_visible'=>false],
-            ['id'=>Str::uuid(),'name'=>'User','is_signup_visible'=>true],
+            [
+                'id' => (string) Str::uuid(),
+                'code' => 'admin',
+                'name' => 'Admin',
+                'is_signup_visible' => false,
+            ],
+            [
+                'id' => (string) Str::uuid(),
+                'code' => 'resepsionis',
+                'name' => 'Resepsionis',
+                'is_signup_visible' => false,
+            ],
+            [
+                'id' => (string) Str::uuid(),
+                'code' => 'user',
+                'name' => 'User',
+                'is_signup_visible' => true,
+            ],
         ];
-        Role::upsert($rows, ['name'], ['is_signup_visible']);
+
+        Role::upsert(
+            $rows,
+            ['code'],               // unique by code
+            ['name', 'is_signup_visible', 'updated_at'] // columns to update
+        );
     }
 }

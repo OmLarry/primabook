@@ -27,25 +27,34 @@ class DemoContentSeeder extends Seeder
             if ($item->slug==='lapangan-futsal') {
                 foreach (['Lapangan 1','Lapangan 2','Lapangan 3'] as $opt) {
                     ItemOption::updateOrCreate(
-                        ['item_id'=>$item->id,'name'=>$opt],
-                        ['gallery'=>[],'meta'=>[]]
-                    );
+                    ['item_id' => $item->id, 'name' => $opt],
+                    [
+                    'gallery' => json_encode([]),
+                    'meta'    => json_encode([])
+                    ]
+                );
                 }
             }
             if ($item->slug==='lapangan-tenis') {
                 foreach (['Court A','Court B'] as $opt) {
                     ItemOption::updateOrCreate(
-                        ['item_id'=>$item->id,'name'=>$opt],
-                        ['gallery'=>[],'meta'=>[]]
-                    );
+                    ['item_id' => $item->id, 'name' => $opt],
+                    [
+                    'gallery' => json_encode([]),
+                    'meta'    => json_encode([])
+                    ]
+                );
                 }
             }
             if ($item->slug==='gedung') {
                 foreach (['Gedung Mawar','Gedung Melati','Gedung Soka'] as $opt) {
                     ItemOption::updateOrCreate(
-                        ['item_id'=>$item->id,'name'=>$opt],
-                        ['gallery'=>[],'meta'=>[]]
-                    );
+                    ['item_id' => $item->id, 'name' => $opt],
+                    [
+                    'gallery' => json_encode([]),
+                    'meta'    => json_encode([])
+                    ]
+                );
                 }
             }
         }

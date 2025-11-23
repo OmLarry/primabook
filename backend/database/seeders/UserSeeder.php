@@ -5,22 +5,33 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\Role;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        // Pastikan role Admin ada (buat kalau belum)
+        $adminRole = Role::firstOrCreate(
+            ['code' => 'admin'],
+            ['name' => 'Admin', 'is_signup_visible' => false]
+        );
+
+        // Pastikan role User/Customer ada (buat kalau belum)
+        $userRole = Role::firstOrCreate(
+            ['code' => 'user'],
+            ['name' => 'User', 'is_signup_visible' => true]
+        );
+
         // Admin
         User::updateOrCreate(
             ['email' => 'admin@primabook.local'],
             [
-                // JANGAN isi 'id' — biarkan auto-increment
                 'name'     => 'Administrator',
                 'email'    => 'admin@primabook.local',
                 'phone'    => '081234567890',
                 'password' => Hash::make('admin123'),
-                // pastikan tipe kolom users.role_id mampu menampung UUID (CHAR(36) / VARCHAR(36))
-                'role_id'  => '663b2bf5-b1ed-4c03-888f-82a5214f7b41',
+                'role_id'  => $adminRole->id,
             ]
         );
 
@@ -32,7 +43,7 @@ class UserSeeder extends Seeder
                 'email'    => 'user@primabook.local',
                 'phone'    => '081987654321',
                 'password' => Hash::make('user123'),
-                'role_id'  => '59ec8b5a-86f2-4e64-8b1f-554e07896fd4',
+                'role_id'  => $userRole->id,
             ]
         );
     }

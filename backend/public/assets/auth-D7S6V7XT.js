@@ -1,0 +1,1 @@
+import{A as a}from"./index-DAPVldiG.js";const o=a({token:localStorage.getItem("token")||null,username:localStorage.getItem("username")||null});function r(e,t){e&&localStorage.setItem("token",e),t&&localStorage.setItem("username",t),o.token=e,o.username=t}export{r as s};
